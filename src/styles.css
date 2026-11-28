@@ -74,15 +74,15 @@ svg { flex-shrink: 0; }
 .form-heading h2 { font: 800 23px/1.2 var(--heading); letter-spacing: -.65px; }
 .form-heading p { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin-top: 6px; }
 .route-fields, .rider-fields { position: relative; display: grid; gap: 17px; margin: 21px 0 0; }
-.route-fields { gap: 21px; }
+.route-fields { gap: 4px; }
 .station-field { position: relative; min-width: 0; }
-.station-field:focus-within { z-index: 4; }
+.station-field.is-open { z-index: 4; }
 .station-field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
 .station-input {
   position: relative; height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 9px 0 12px;
   border: 1px solid #e0e2ec; border-radius: 8px; background: #fafafd; transition: border-color .15s, box-shadow .15s;
 }
-.station-input:focus-within { border-color: #8d82ed; box-shadow: 0 0 0 3px #6c55db20; background: #fff; }
+.station-input:focus-within, .station-field.is-open .station-input { border-color: #8d82ed; box-shadow: 0 0 0 3px #6c55db20; background: #fff; }
 .station-input.invalid { border-color: #d97882; }
 .field-icon { display: grid; place-items: center; width: 19px; flex: 0 0 19px; }
 .origin-icon { color: var(--accent); }
@@ -97,9 +97,9 @@ svg { flex-shrink: 0; }
 }
 .field-action { width: 26px; height: 29px; flex-shrink: 0; }
 .field-action:hover, .remove-rider:hover { color: var(--accent); background: var(--accent-wash); }
-.field-connector { position: absolute; left: 21px; top: 72px; height: 15px; border-left: 2px dotted #c5c0de; }
+.route-interchange { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 21px; }
+.route-interchange::before { content: ''; height: 24px; border-left: 2px dotted #c5c0de; }
 .swap-button {
-  position: absolute; right: 10px; top: 58px; z-index: 2;
   width: 32px; height: 32px; color: var(--accent); border: 1px solid #e1def4; background: #f8f7ff;
   box-shadow: 0 1px 2px #34246710;
 }
@@ -110,6 +110,9 @@ svg { flex-shrink: 0; }
   box-shadow: 0 9px 25px #24224a20;
 }
 .station-options ul { list-style: none; padding: 0; margin: 0; max-height: 248px; overflow: auto; }
+.mobile-picker .station-options { position: static; margin-top: 6px; }
+.mobile-picker .station-options ul { max-height: 208px; overscroll-behavior-y: contain; }
+.mobile-picker .station-options li { min-height: 42px; }
 .station-options li {
   min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 8px 9px; border-radius: 6px; font-size: 13px; cursor: pointer;
@@ -119,7 +122,7 @@ svg { flex-shrink: 0; }
 .line-dots { display: inline-flex; gap: 4px; align-items: center; }
 .line-dots i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .rider-fields { gap: 13px; margin-bottom: 18px; }
-.rider-field { display: flex; align-items: end; gap: 6px; }
+.rider-field { display: flex; align-items: start; gap: 6px; }
 .rider-field > .station-field { flex: 1; }
 .home-time-field, .departure-field { display: grid; gap: 8px; font-size: 12px; font-weight: 700; }
 .home-time-field { flex: 0 0 85px; }
@@ -129,7 +132,7 @@ svg { flex-shrink: 0; }
 }
 .departure-field { margin-top: 15px; }
 .departure-field small { color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.5; }
-.remove-rider { width: 30px; height: 38px; align-self: end; margin-bottom: 5px; }
+.remove-rider { width: 30px; height: 38px; margin-top: 27px; }
 .add-rider {
   display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; color: var(--accent);
   border: 1px dashed #d3caef; border-radius: 8px; background: #faf9ff; font-size: 12px; font-weight: 750;
@@ -154,7 +157,7 @@ svg { flex-shrink: 0; }
 }
 .example-list button:hover { color: var(--accent); border-color: #c3baf8; background: #faf9ff; }
 .example-list svg { color: var(--accent); }
-.map-card { min-width: 0; overflow: hidden; }
+.map-card { min-width: 0; overflow: hidden; isolation: isolate; }
 .map-card.expanded {
   position: fixed; z-index: 50; inset: 15px; display: flex; flex-direction: column;
   box-shadow: 0 0 0 30px #15142e85;

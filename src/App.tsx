@@ -203,12 +203,13 @@ export default function App() {
                 <p>{mode === 'route' ? 'Choose your start and destination stations.' : 'Add each rider’s boarding station and travel time from home, then choose a common destination.'}</p>
               </div>
               {mode === 'route' ? <div className="route-fields">
-                <div className="field-connector" aria-hidden="true" />
                 <StationSearch key="from" label="Starting station" placeholder="Search starting station"
                   icon={<Circle size={15} className="origin-icon" />} value={origin} invalid={submitted && !origin}
                   onChange={(id) => changeRoute('origin', id)} />
-                <button type="button" className="swap-button" aria-label="Swap stations" title="Swap stations"
-                  onClick={() => { setOrigin(destination); setDestination(origin); setRoutes([]); resetMessage() }}><ArrowDownUp size={16} /></button>
+                <div className="route-interchange">
+                  <button type="button" className="swap-button" aria-label="Swap stations" title="Swap stations"
+                    onClick={() => { setOrigin(destination); setDestination(origin); setRoutes([]); resetMessage() }}><ArrowDownUp size={16} /></button>
+                </div>
                 <StationSearch key="to" label="Destination" placeholder="Search destination"
                   icon={<MapPin size={18} className="destination-icon" />} value={destination} invalid={submitted && !destination}
                   onChange={(id) => changeRoute('destination', id)} />
